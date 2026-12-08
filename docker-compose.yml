@@ -1,0 +1,12 @@
+services:
+  outbox:
+    build: .
+    environment:
+      LOJA01_OUTBOX_ENVIRONMENT: development
+      LOJA01_OUTBOX_DATABASE_PATH: /data/outbox.sqlite
+      LOJA01_OUTBOX_MAX_ATTEMPTS: "3"
+    volumes:
+      - outbox-data:/data
+
+volumes:
+  outbox-data:
